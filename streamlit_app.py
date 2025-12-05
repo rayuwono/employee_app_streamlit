@@ -60,17 +60,12 @@ if len(st.session_state.employees) == 0:
 else:
     df = pd.DataFrame(st.session_state.employees)
 
-    # Display table with delete buttons
+    # Display table
     for i, row in df.iterrows():
         cols = st.columns([3, 3, 3, 1])
         cols[0].write(row["First Name"])
         cols[1].write(row["Last Name"])
         cols[2].write(row["Employee ID"])
-
-        # Delete Button
-        if cols[3].button("Delete", key=f"delete_{i}"):
-            st.session_state.employees.pop(i)
-            st.rerun()     # <--- FIXED HERE
 
     # --- CSV Download ---
     st.write("")  # spacing
